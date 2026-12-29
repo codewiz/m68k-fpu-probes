@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: 0BSD
+//
 // Prints the exception frames the CPU and FPU give with no 68040.library or
 // 68060.library loaded, for each of these:
 //

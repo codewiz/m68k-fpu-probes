@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: 0BSD
+//
 // Tests the 68040/68060 support library: instructions the FPU lacks, a
 // denormal operand, the 64-bit mulu.l (emulated on the 68060), and an
 // overflow with OVFL enabled in fmul (done by the FPU) and in fetox (done by

@@ -78,3 +78,7 @@ it changed or unchanged, and returns to the same instruction.
 
 These measurements are behind BlitterStudio/amiberry#2930 and
 BlitterStudio/amiberry#2960.
+
+## License
+
+0BSD, see [LICENSE](LICENSE).

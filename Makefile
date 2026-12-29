@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: 0BSD
+#
 # Cross compiler: gcc for m68k-amigaos, https://github.com/AmigaPorts/m68k-amigaos-gcc
 CC = m68k-amigaos-gcc
 
