@@ -58,8 +58,9 @@ Offsets are from the start of a busy frame, as the program prints them: the
 
 ## What a 68040 does
 
-From `rawframe 3.1` on an A4000 with a 68040 and no CPU library. FPCR
-enables only INEX2. The handler of the first trap saves the frame, restores
+From `rawframe 3.1` on an A4000 with a 68040 and no CPU library; the whole
+output is in [results/a4000-68040/rawframe-3.1.txt](results/a4000-68040/rawframe-3.1.txt).
+FPCR enables only INEX2. The handler of the first trap saves the frame, restores
 it changed or unchanged, and returns to the same instruction.
 
 | first trap | frame | `$38` | second trap, frame unchanged | second trap, `$38` cleared |
