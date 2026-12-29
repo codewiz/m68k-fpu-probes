@@ -1,2 +1,5 @@
 rawframe
 fpsptest
+build-release/
+*.lha
+tmp/

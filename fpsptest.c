@@ -19,8 +19,8 @@
 enum { CLEAR_NONE, CLEAR_060, CLEAR_040 };
 
 // Printed as the first line of the output, and found by the Version command.
-// Raise it with every change to the cases or to what is printed.
-static const char version[] = "$VER: fpsptest 1.0 (29.12.2026)";
+// The Makefile takes it from git.
+static const char version[] = "$VER: fpsptest " VERSION " (" DATE ")";
 
 volatile unsigned long trap_num, trap_count, fsave_size;
 volatile unsigned long fsave_frame[64];

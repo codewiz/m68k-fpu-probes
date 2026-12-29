@@ -56,8 +56,9 @@ __asm__(
 #define PRINT(fmt, ...) Printf((CONST_STRPTR) (fmt) __VA_OPT__(,) __VA_ARGS__)
 
 // Printed as the first line of the output, and found by the Version command.
-// Raise it with every change to the cases or to what is printed.
-static const char version[] = "$VER: rawframe 3.1 (29.12.2026)";
+// The Makefile takes it from git: the cases and what is printed change
+// between releases.
+static const char version[] = "$VER: rawframe " VERSION " (" DATE ")";
 
 struct ExecBase *SysBase;
 struct DosLibrary *DOSBase;

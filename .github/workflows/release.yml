@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    uses: ./.github/workflows/binaries.yml
+
+  release:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+
+    steps:
+      # The tags and history for the release notes
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download the archive
+        uses: actions/download-artifact@v8
+        with:
+          name: m68k-fpu-probes
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VER=${TAG#v}
+          PREV_TAG=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            RANGE="$PREV_TAG..$TAG"
+          else
+            RANGE="$TAG"
+          fi
+          # --notes-file, so a tag message or commit subject can never be read
+          # as workflow syntax the way a $GITHUB_OUTPUT heredoc can.
+          #
+          # The tag's message body, if it has one, becomes the prose at the top
+          # of the release; write it with "git tag -a -e". A tag with only a
+          # subject line leaves just the commit list.
+          {
+            NOTES=$(git tag -l --format='%(contents:body)' "$TAG")
+            if [ -n "$NOTES" ]; then
+              printf '%s\n\n' "$NOTES"
+            fi
+            echo "## Changes"
+            echo
+            git log --pretty=format:"- %h: %s" "$RANGE"
+          } > notes.md
+          gh release create "$TAG" "m68k-fpu-probes-$VER.lha" \
+            --title "Release $VER" --notes-file notes.md

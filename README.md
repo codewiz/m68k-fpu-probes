@@ -20,10 +20,14 @@ cross compiler:
 
     make CC=/path/to/bin/m68k-amigaos-gcc
 
+The [releases](https://github.com/codewiz/m68k-fpu-probes/releases) have the
+programs built, in an LHA archive. `make release` packs the same archive.
+
 ## Running
 
-The first line of the output is the program's version. Send it along with
-the rest: the cases change between versions.
+The first line of the output is the program's version: the release it was
+built from, or the commit for a build in between. Send it along with the
+rest: the cases change between versions.
 
 `rawframe` must run before anything installs trap handlers for the FPU. Boot
 with no startup-sequence (hold both mouse buttons at reset for the boot
