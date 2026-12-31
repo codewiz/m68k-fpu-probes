@@ -76,7 +76,7 @@ volatile ULONG restore_fpcr;
 volatile ULONG first_trap_num;
 volatile ULONG first_frame[25];
 
-enum { SHADOW_NONE, SHADOW_S, SHADOW_NO_S };
+enum { SHADOW_NONE, SHADOW_S, SHADOW_NO_S, SHADOW_FRAME_ONLY, SHADOW_FPSR_ONLY };
 
 // tc_TrapCode: entered in supervisor mode with the trap number on top of the
 // exception frame. A 68060 FPU state frame is always 12 bytes, for fsave and
@@ -131,7 +131,9 @@ __asm__(
 //   shadow_mode    SHADOW_S: as the FPSP leaves an overflow for the CPU to
 //                  take, FPSR and the shadow FPSR at $24 are $1048 (OVFL,
 //                  with AOVFL and AINEX), and S and X are set. SHADOW_NO_S:
-//                  the same with S clear. Busy frames only.
+//                  the same with S clear. SHADOW_FRAME_ONLY and
+//                  SHADOW_FPSR_ONLY: as SHADOW_NO_S, but only the longword
+//                  at $24 or only FPSR is set. Busy frames only.
 //   restore_fpcr   if not 0, FPCR is set to this before the frestore
 void restore_handler(void);
 __asm__(
@@ -167,12 +169,16 @@ __asm__(
     "    beq.s 7f\n"
     "    cmp.b #0x60,1(%sp)\n"
     "    bne.s 7f\n"
+    "    cmp.b #4,_shadow_mode\n"          // SHADOW_FPSR_ONLY
+    "    beq.s 3f\n"
     "    move.l #0x1048,0x24(%a2)\n"
-    "    or.b #0x80,0x49(%a2)\n"           // X
-    "    cmp.b #2,_shadow_mode\n"
-    "    beq.s 2f\n"
+    "3:  or.b #0x80,0x49(%a2)\n"           // X
+    "    cmp.b #1,_shadow_mode\n"          // SHADOW_S
+    "    bne.s 2f\n"
     "    or.b #0x01,0x48(%a2)\n"           // S
-    "2:  fmove.l #0x1048,%fpsr\n"
+    "2:  cmp.b #3,_shadow_mode\n"          // SHADOW_FRAME_ONLY
+    "    beq.s 7f\n"
+    "    fmove.l #0x1048,%fpsr\n"
     "7:  tst.l _restore_fpcr\n"
     "    beq.s 8f\n"
     "    fmove.l _restore_fpcr,%fpcr\n"
@@ -557,8 +563,16 @@ int entry(void)
                          ", frame restored with OVFL in the shadow FPSR, S clear, NMCEXC cleared",
                          0, SHADOW_NO_S, 0);
 
-            // The same with a frame whose own result is exact, so that an
-            // inexact trap can only come from the overflow in the shadow FPSR.
+            // Which of the two the next frame takes its longword at $24 from.
+            run_restored(me, inexact, fmul_underflow_inexact,
+                         ", frame restored with OVFL at $24 only, S clear, NMCEXC cleared",
+                         0, SHADOW_FRAME_ONLY, 0);
+            run_restored(me, inexact, fmul_underflow_inexact,
+                         ", frame restored with OVFL in FPSR only, S clear, NMCEXC cleared",
+                         0, SHADOW_FPSR_ONLY, 0);
+
+            // The shadow FPSR cases with a frame whose own result is exact, so that
+            // an inexact trap can only come from the overflow in the shadow FPSR.
             // The handler enables INEX2 alone before the frestore.
             const char *exact = "exact fmul underflow with UNFL enabled";
             run_restored(me, exact, fmul_underflow_exact,
