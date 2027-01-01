@@ -56,7 +56,7 @@ Offsets are from the start of a busy frame, as the program prints them: the
 | offset | field |
 |---|---|
 | `$00` | version and size: `$4160` busy, `$4130` unimplemented instruction or E1 exception, `$4100` idle |
-| `$24` | shadow FPSR |
+| `$24` | the FPSP's shadow FPSR. The CPU puts bits 23-16 of the faulting instruction's address in the upper word and its bits 2-1 in the lower; the other bits of the lower word are those of the frame restored last |
 | `$38` | the NMNEXC and NMCEXC bytes, in the upper word |
 | `$48` | flags: E1 is bit 26, E3 bit 25, S bit 24 |
 
@@ -80,9 +80,42 @@ it changed or unchanged, and returns to the same instruction.
 - With those bits cleared, the CPU takes the inexact trap, also when the
   result is exact, and also with an overflow in the shadow FPSR, with S set
   or clear.
+- `$1048` written to `$24` of the restored frame is in the frame of the next
+  trap, with the address bits. Written to FPSR alone, it is not
+  (`rawframe 3.2` on two more 68040s).
 
 These measurements are behind BlitterStudio/amiberry#2930 and
 BlitterStudio/amiberry#2960.
+
+## What a 68060 does
+
+From `rawframe 3.2` on two 68060s of revision 6 with no CPU library.
+
+- A state frame is 12 bytes: the exponent of the operand, a format word and
+  its mantissa. The format word is `$6000` for an idle frame and `$E000` for
+  an exception frame, with the exception in the low bits: 3 underflow,
+  5 overflow, 7 unsupported operand.
+- `fetox` and `ftrapeq` take vector 11, and the 64-bit `divu.l` vector 61.
+- FRESTORE of an exception frame makes the same exception pending again.
+- AttnFlags is `$000F`: exec reports neither the 68060 nor its FPU. On some
+  machines FPU instructions trap as well until a CPU library loads, and
+  `rawframe 3.2` stops there.
+
+## Results
+
+Each directory is one machine; the files are named after the program and
+its version.
+
+| directory | CPU | setup |
+|---|---|---|
+| `a4000-68040` | 68040 | A4000, no CPU library |
+| `cdh-68040` | 68040 | no CPU library |
+| `cdh-68060-rev6` | 68060 revision 6 | no CPU library |
+| `kavanoz-68040` | 68040 | no CPU library |
+| `kavanoz-68060-rev1` | 68060 revision 1 | `rawframe-3.2.txt`: no CPU library, stops at the FPU check. `rawframe-3.2-setpatch.txt`: after a normal boot, with the CPU library loaded |
+| `kavanoz-68060-rev6` | 68060 revision 6 | no CPU library |
+| `wrangler-68060-rev1` | 68060 revision 1 | no CPU library, stops at the FPU check |
+| `wrangler-68060-rev6` | 68060 revision 6 | no CPU library, stops at the FPU check |
 
 ## License
 

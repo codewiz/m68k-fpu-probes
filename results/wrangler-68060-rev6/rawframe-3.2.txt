@@ -1,0 +1,4 @@
+rawframe 3.2 (31.12.2026)
+AttnFlags $000F
+68060: no
+no FPU: fmove from FPCR took trap 11
