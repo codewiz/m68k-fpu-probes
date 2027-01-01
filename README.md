@@ -97,7 +97,7 @@ library.
   an exception frame, with the exception in the low bits: 3 underflow,
   5 overflow, 7 unsupported operand.
 - `fetox` and `ftrapeq` take vector 11, and the 64-bit `divu.l` vector 61.
-  On some machines exec hands vector 61 to the task as trap 4.
+  With the ROM of a CyberStorm PPC, the task gets vector 61 as trap 4.
 - FRESTORE of an exception frame makes the same exception pending again,
   also when FPCR no longer enables it.
 - After the `ftrapeq` trap, FSAVE gives an idle frame on revision 6 and a
@@ -121,9 +121,7 @@ ran without a CPU library, except the one marked `setpatch`.
 | `kavanoz-060r1-rawframe3.2.txt` | stops at the FPU check |
 | `kavanoz-060r1-rawframe3.2-setpatch.txt` | after a normal boot, with the CPU library loaded |
 | `kavanoz-060r6-rawframe3.2.txt` | |
-| `wrangler-060r1-rawframe3.2.txt` | stops at the FPU check |
 | `wrangler-060r1-rawframe3.3.txt` | |
-| `wrangler-060r6-rawframe3.2.txt` | CyberStorm PPC; stops at the FPU check |
 | `wrangler-060r6-rawframe3.3.txt` | CyberStorm PPC |
 
 ## License
