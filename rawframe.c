@@ -32,12 +32,10 @@
 //
 // Run it booted without SetPatch (no startup-sequence), so no CPU library
 // handles these exceptions first. Without SetPatch, exec may not report the
-// 68060 or its FPU in AttnFlags, so the program finds out by trying: an FPU
-// instruction traps without an FPU, and the 64-bit divu.l only on a 68060.
-//
-// Usage: rawframe [060]
-// 060: the CPU is a 68060. Needed when AttnFlags does not say so and
-// something, such as the ROM of the CPU card, emulates the 64-bit divu.l.
+// 68060 or its FPU in AttnFlags, so the program finds out by trying: only a
+// 68060 has a PCR, and an FPU instruction traps without an FPU. The ROM of a
+// CPU card can leave the FPU of a 68060 disabled in the PCR; the program
+// then enables it for the run.
 //
 // No startup code, so no C runtime checks the CPU before main. The Makefile
 // has the options this needs.
@@ -65,7 +63,8 @@ struct DosLibrary *DOSBase;
 
 // All variables come before the asm blocks: the compiler does not see their
 // section changes.
-volatile ULONG trap_num, trap_count, fsave_size, resume_pc, pcr_before;
+volatile ULONG trap_num, trap_count, fsave_size, resume_pc, pcr;
+volatile UBYTE have_pcr;
 volatile ULONG exc_frame[4];
 volatile ULONG fsave_frame[64];
 volatile ULONG saved_regs[4];
@@ -124,7 +123,8 @@ __asm__(
 // saves to first_frame, changes it, restores it and returns to the
 // instruction that trapped. The next trap goes to trap_handler. first_frame
 // has the layout of a 68040 busy frame; a $30 frame is its end, from $34.
-// Only 68040 frames are changed:
+// The 12 bytes of a 68060 frame are its start. Only 68040 frames are
+// changed, and FPCR is set on both:
 //
 //   nmexc_keep     the bits to keep in the word at $38, which has the NMNEXC
 //                  and NMCEXC bits
@@ -148,8 +148,12 @@ __asm__(
     "    addq.l #1,_trap_count\n"
     "    fsave -(%sp)\n"
     "    tst.b _cpu_060\n"
-    "    bne 9f\n"
-    "    movem.l %d0/%a0-%a2,_saved_regs\n"
+    "    beq.s 4f\n"
+    "    move.l (%sp),_first_frame\n"      // the 12 bytes of a 68060 frame
+    "    move.l 4(%sp),_first_frame+4\n"
+    "    move.l 8(%sp),_first_frame+8\n"
+    "    jra 7f\n"
+    "4:  movem.l %d0/%a0-%a2,_saved_regs\n"
     "    moveq #0,%d0\n"
     "    move.b 1(%sp),%d0\n"              // $60 busy, $30 unimplemented
     "    cmp.b #0x30,%d0\n"
@@ -182,7 +186,9 @@ __asm__(
     "7:  tst.l _restore_fpcr\n"
     "    beq.s 8f\n"
     "    fmove.l _restore_fpcr,%fpcr\n"
-    "8:  movem.l _saved_regs,%d0/%a0-%a2\n"
+    "8:  tst.b _cpu_060\n"
+    "    bne.s 9f\n"
+    "    movem.l _saved_regs,%d0/%a0-%a2\n"
     "9:  frestore (%sp)+\n"
     "    rte\n");
 
@@ -199,8 +205,35 @@ __asm__(
     "    move.l _resume_pc,2(%sp)\n"
     "    rte\n");
 
-// Supervisor() routine for a 68060: reads the PCR into pcr_before and clears
-// its DFP bit, which disables the FPU until a 68060.library turns it on.
+// Supervisor() routine: reads the PCR into pcr and sets have_pcr. Only a
+// 68060 has this register. On the others the movec is an illegal
+// instruction, and exec would take that as a crash in supervisor mode, so
+// the routine has the illegal instruction vector to itself meanwhile, with
+// interrupts off.
+void read_pcr(void);
+__asm__(
+    "    .text\n"
+    "    .even\n"
+    "    .globl _read_pcr\n"
+    "_read_pcr:\n"
+    "    movem.l %d0-%d1/%a0-%a1,-(%sp)\n"
+    "    move.w %sr,%d1\n"
+    "    or.w #0x0700,%sr\n"
+    "    movec %vbr,%a0\n"
+    "    move.l 0x10(%a0),%a1\n"
+    "    move.l #2f,0x10(%a0)\n"
+    "    .word 0x4e7a,0x0808\n"            // movec pcr,d0
+    "    move.l %d0,_pcr\n"
+    "    move.b #1,_have_pcr\n"
+    "1:  move.l %a1,0x10(%a0)\n"
+    "    move.w %d1,%sr\n"
+    "    movem.l (%sp)+,%d0-%d1/%a0-%a1\n"
+    "    rte\n"
+    "2:  move.l #1b,2(%sp)\n"             // no PCR: resume after the movec
+    "    rte\n");
+
+// Supervisor() routine for a 68060: clears the DFP bit of the PCR, which
+// disables the FPU.
 void enable_fpu060(void);
 __asm__(
     "    .text\n"
@@ -209,7 +242,6 @@ __asm__(
     "_enable_fpu060:\n"
     "    move.l %d0,-(%sp)\n"
     "    .word 0x4e7a,0x0808\n"            // movec pcr,d0
-    "    move.l %d0,_pcr_before\n"
     "    bclr #1,%d0\n"
     "    .word 0x4e7b,0x0808\n"            // movec d0,pcr
     "    move.l (%sp)+,%d0\n"
@@ -460,6 +492,12 @@ static void run_restored(struct Task *me, const char *name, void (*test)(void), 
     if (trap_count < 2) {
         PRINT("  no trap after the frame was restored\n");
     }
+    if (cpu_060) {
+        PRINT("  the first trap was %lu, fsave $%08lx\n", first_trap_num, first_frame[0]);
+        PRINT("  first: $%08lx $%08lx\n", first_frame[1], first_frame[2]);
+        Flush(Output());
+        return;
+    }
     PRINT("  the first trap was %lu, fsave $%08lx, $38: $%04lx, $48: $%08lx\n", first_trap_num,
           first_frame[0], first_frame[0x38 / 4] >> 16, first_frame[0x48 / 4]);
     for (ULONG i = 1; i < 25; i++) {
@@ -513,27 +551,26 @@ int entry(void)
         struct Task *me = FindTask(nullptr);
         APTR old_trap = me->tc_TrapCode;
 
-        CONST_STRPTR args = GetArgStr();
-        const char *how = "no";
-
-        if (attn & AFF_68060) {
-            how = "yes, from AttnFlags: a CPU library is loaded";
-        } else if (args != nullptr && args[0] == '0' && args[1] == '6' && args[2] == '0') {
-            how = "yes, from the command line";
-        } else if (detect(me, divu64) == 61) {
-            how = "yes, the 64-bit divu.l traps";
+        have_pcr = 0;
+        Supervisor((APTR) read_pcr);
+        cpu_060 = have_pcr;
+        if (cpu_060) {
+            // $0430 in the upper word is a 68060, $0431 a 68LC060 or
+            // 68EC060; then the revision, and DFP in bit 1.
+            PRINT("68060: yes, PCR $%08lx: %s, revision %lu, FPU %s\n", pcr,
+                  (ULONG) ((pcr >> 16) == 0x0430 ? "68060" : "68LC060 or 68EC060"),
+                  (pcr >> 8) & 0xff, (ULONG) (pcr & 2 ? "disabled" : "enabled"));
+        } else {
+            PRINT("68060: no\n");
         }
-        cpu_060 = how[0] == 'y';
-        PRINT("68060: %s\n", (ULONG) how);
 
         ULONG fpu_trap = detect(me, fpu_probe);
 
-        if (fpu_trap != 0 && cpu_060) {
+        if (fpu_trap != 0 && cpu_060 && (pcr & 2)) {
             // Without SetPatch, exec saves no FPU context, so the FPU can be
             // turned on for this task alone.
             Supervisor((APTR) enable_fpu060);
-            PRINT("68060 PCR $%08lx: FPU %s, turned on\n", pcr_before,
-                  (ULONG) (pcr_before & 2 ? "disabled" : "enabled"));
+            PRINT("FPU turned on in the PCR\n");
             fpu_trap = detect(me, fpu_probe);
         }
         Flush(Output());

@@ -35,9 +35,9 @@ menu), then:
 
     rawframe >RAM:rawframe.txt
 
-Without SetPatch, exec may not know that the CPU is a 68060. The program
-finds out by itself in most cases; if the ROM of the CPU card emulates the
-64-bit divide, say so with `rawframe 060`.
+Without SetPatch, exec may not know that the CPU is a 68060, and the ROM of
+the CPU card may have left its FPU disabled. The program finds out by reading
+the PCR, which only a 68060 has, prints it, and enables the FPU for the run.
 
 `fpsptest` runs from a normal boot:
 
