@@ -63,7 +63,7 @@ Offsets are from the start of a busy frame, as the program prints them: the
 ## What a 68040 does
 
 From `rawframe 3.1` on an A4000 with a 68040 and no CPU library; the whole
-output is in [results/a4000-68040/rawframe-3.1.txt](results/a4000-68040/rawframe-3.1.txt).
+output is in [results/codewiz-040-rawframe3.1.txt](results/codewiz-040-rawframe3.1.txt).
 FPCR enables only INEX2. The handler of the first trap saves the frame, restores
 it changed or unchanged, and returns to the same instruction.
 
@@ -89,33 +89,42 @@ BlitterStudio/amiberry#2960.
 
 ## What a 68060 does
 
-From `rawframe 3.2` on two 68060s of revision 6 with no CPU library.
+From `rawframe 3.2` and `3.3` on 68060s of revision 1 and 6 with no CPU
+library.
 
 - A state frame is 12 bytes: the exponent of the operand, a format word and
   its mantissa. The format word is `$6000` for an idle frame and `$E000` for
   an exception frame, with the exception in the low bits: 3 underflow,
   5 overflow, 7 unsupported operand.
 - `fetox` and `ftrapeq` take vector 11, and the 64-bit `divu.l` vector 61.
-- FRESTORE of an exception frame makes the same exception pending again.
+  On some machines exec hands vector 61 to the task as trap 4.
+- FRESTORE of an exception frame makes the same exception pending again,
+  also when FPCR no longer enables it.
+- After the `ftrapeq` trap, FSAVE gives an idle frame on revision 6 and a
+  null frame on the one revision 1 measured.
 - AttnFlags is `$000F`: exec reports neither the 68060 nor its FPU. On some
-  machines FPU instructions trap as well until a CPU library loads, and
-  `rawframe 3.2` stops there.
+  machines the FPU is disabled in the PCR until a CPU library loads;
+  `rawframe 3.2` stops there, and `3.3` enables it.
 
 ## Results
 
-Each directory is one machine; the files are named after the program and
-its version.
+The files in `results/` are named `<who>-<cpu>-rawframe<version>.txt`; the
+CPU is `040`, or `060r1` and `060r6` for a 68060 of revision 1 and 6. All
+ran without a CPU library, except the one marked `setpatch`.
 
-| directory | CPU | setup |
-|---|---|---|
-| `a4000-68040` | 68040 | A4000, no CPU library |
-| `cdh-68040` | 68040 | no CPU library |
-| `cdh-68060-rev6` | 68060 revision 6 | no CPU library |
-| `kavanoz-68040` | 68040 | no CPU library |
-| `kavanoz-68060-rev1` | 68060 revision 1 | `rawframe-3.2.txt`: no CPU library, stops at the FPU check. `rawframe-3.2-setpatch.txt`: after a normal boot, with the CPU library loaded |
-| `kavanoz-68060-rev6` | 68060 revision 6 | no CPU library |
-| `wrangler-68060-rev1` | 68060 revision 1 | no CPU library, stops at the FPU check |
-| `wrangler-68060-rev6` | 68060 revision 6 | no CPU library, stops at the FPU check |
+| file | notes |
+|---|---|
+| `codewiz-040-rawframe3.1.txt` | A4000 |
+| `cdh-040-rawframe3.2.txt` | |
+| `cdh-060r6-rawframe3.2.txt` | |
+| `kavanoz-040-rawframe3.2.txt` | |
+| `kavanoz-060r1-rawframe3.2.txt` | stops at the FPU check |
+| `kavanoz-060r1-rawframe3.2-setpatch.txt` | after a normal boot, with the CPU library loaded |
+| `kavanoz-060r6-rawframe3.2.txt` | |
+| `wrangler-060r1-rawframe3.2.txt` | stops at the FPU check |
+| `wrangler-060r1-rawframe3.3.txt` | |
+| `wrangler-060r6-rawframe3.2.txt` | CyberStorm PPC; stops at the FPU check |
+| `wrangler-060r6-rawframe3.3.txt` | CyberStorm PPC |
 
 ## License
 

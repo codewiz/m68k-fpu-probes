@@ -1,0 +1,229 @@
+rawframe 3.3 (1.1.2027)
+AttnFlags $000F
+68060: yes, PCR $04300102: 68060, revision 1, FPU disabled
+FPU turned on in the PCR
+fmul overflow with OVFL enabled...
+fmul overflow with OVFL enabled: trap 53, 1 time(s)
+  exception frame: SR $0000 PC $08093E94 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+fmul overflow with OVFL enabled, after fadd...
+fmul overflow with OVFL enabled, after fadd: trap 53, 1 time(s)
+  exception frame: SR $0000 PC $08093E94 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+fmul overflow with OVFL enabled, after fdiv...
+fmul overflow with OVFL enabled, after fdiv: trap 53, 1 time(s)
+  exception frame: SR $0000 PC $08093E94 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+denormal operand...
+denormal operand: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EBC format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+denormal operand, after fadd...
+denormal operand, after fadd: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EBC format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+denormal operand, after fdiv...
+denormal operand, after fdiv: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EBC format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+fetox...
+fetox: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093ED8 format/vector $202C, then $00000001 $0000
+  fsave $401E6000
+  frame: $00000001 $00000000
+fetox, after fadd...
+fetox, after fadd: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093ED8 format/vector $202C, then $00000001 $0000
+  fsave $401E6000
+  frame: $00000001 $00000000
+fetox, after fdiv...
+fetox, after fdiv: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093ED8 format/vector $202C, then $00000001 $0000
+  fsave $401E6000
+  frame: $00000001 $00000000
+denormal operand, fmove.x load...
+denormal operand, fmove.x load: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EF8 format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+denormal operand, fmove.x load, after fadd...
+denormal operand, fmove.x load, after fadd: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EF8 format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+denormal operand, fmove.x load, after fdiv...
+denormal operand, fmove.x load, after fdiv: trap 55, 1 time(s)
+  exception frame: SR $0000 PC $08093EF8 format/vector $00DC, then $000000A2 $0000
+  fsave $3C00E007
+  frame: $A0000000 $00000000
+fetox, fmove.x load...
+fetox, fmove.x load: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093F14 format/vector $202C, then $08093E1E $0000
+  fsave $3FFF6000
+  frame: $80000000 $00000000
+fetox, fmove.x load, after fadd...
+fetox, fmove.x load, after fadd: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093F14 format/vector $202C, then $08093E1E $0000
+  fsave $3FFF6000
+  frame: $80000000 $00000000
+fetox, fmove.x load, after fdiv...
+fetox, fmove.x load, after fdiv: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08093F14 format/vector $202C, then $08093E1E $0000
+  fsave $3FFF6000
+  frame: $80000000 $00000000
+ftrapeq, condition true...
+ftrapeq, condition true: trap 11, 1 time(s)
+  exception frame: SR $0000 PC $08094044 format/vector $202C, then $00000001 $0000
+  fsave $00000000
+  frame: $00000000 $00000000
+64-bit divu.l...
+64-bit divu.l: trap 4, 1 time(s)
+  exception frame: SR $0000 PC $0809405C format/vector $00F4, then $000000A2 $0000
+  fsave $00000000
+  frame: $00000000 $00000000
+fmul underflow with INEX2 enabled, frame restored with NMCEXC cleared...
+fmul underflow with INEX2 enabled, frame restored with NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+fmul underflow with INEX2 enabled, frame restored unchanged...
+fmul underflow with INEX2 enabled, frame restored unchanged: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+fmul overflow with INEX2 enabled, frame restored with NMCEXC cleared...
+fmul overflow with INEX2 enabled, frame restored with NMCEXC cleared: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08093FB8 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmul overflow with INEX2 enabled, frame restored unchanged...
+fmul overflow with INEX2 enabled, frame restored unchanged: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08093FB8 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmove underflow with INEX2 enabled, frame restored with NMCEXC cleared...
+fmove underflow with INEX2 enabled, frame restored with NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093FEC format/vector $00CC, then $000000A2 $0000
+  fsave $0001E003
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 51, fsave $0001E003
+  first: $FFFFFFFF $FFFFFFFF
+fmove underflow with INEX2 enabled, frame restored unchanged...
+fmove underflow with INEX2 enabled, frame restored unchanged: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093FEC format/vector $00CC, then $000000A2 $0000
+  fsave $0001E003
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 51, fsave $0001E003
+  first: $FFFFFFFF $FFFFFFFF
+fmove overflow with INEX2 enabled, frame restored with NMCEXC cleared...
+fmove overflow with INEX2 enabled, frame restored with NMCEXC cleared: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08094020 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmove overflow with INEX2 enabled, frame restored unchanged...
+fmove overflow with INEX2 enabled, frame restored unchanged: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08094020 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmove underflow with INEX2 enabled, frame restored with NMCEXC $60 cleared...
+fmove underflow with INEX2 enabled, frame restored with NMCEXC $60 cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093FEC format/vector $00CC, then $000000A2 $0000
+  fsave $0001E003
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 51, fsave $0001E003
+  first: $FFFFFFFF $FFFFFFFF
+fmove underflow with INEX2 enabled, frame restored with NMCEXC $03 cleared...
+fmove underflow with INEX2 enabled, frame restored with NMCEXC $03 cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093FEC format/vector $00CC, then $000000A2 $0000
+  fsave $0001E003
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 51, fsave $0001E003
+  first: $FFFFFFFF $FFFFFFFF
+fmove overflow with INEX2 enabled, frame restored with NMCEXC $60 cleared...
+fmove overflow with INEX2 enabled, frame restored with NMCEXC $60 cleared: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08094020 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmove overflow with INEX2 enabled, frame restored with NMCEXC $03 cleared...
+fmove overflow with INEX2 enabled, frame restored with NMCEXC $03 cleared: trap 53, 2 time(s)
+  exception frame: SR $0000 PC $08094020 format/vector $00D4, then $000000A2 $0000
+  fsave $7FFEE005
+  frame: $FFFFFFFF $FFFFFFFF
+  the first trap was 53, fsave $7FFEE005
+  first: $FFFFFFFF $FFFFFFFF
+fmul underflow with INEX2 enabled, frame restored with OVFL in the shadow FPSR, S set, NMCEXC cleared...
+fmul underflow with INEX2 enabled, frame restored with OVFL in the shadow FPSR, S set, NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+fmul underflow with INEX2 enabled, frame restored with OVFL in the shadow FPSR, S clear, NMCEXC cleared...
+fmul underflow with INEX2 enabled, frame restored with OVFL in the shadow FPSR, S clear, NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+fmul underflow with INEX2 enabled, frame restored with OVFL at $24 only, S clear, NMCEXC cleared...
+fmul underflow with INEX2 enabled, frame restored with OVFL at $24 only, S clear, NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+fmul underflow with INEX2 enabled, frame restored with OVFL in FPSR only, S clear, NMCEXC cleared...
+fmul underflow with INEX2 enabled, frame restored with OVFL in FPSR only, S clear, NMCEXC cleared: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F48 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $AAAAAAAA $AAAAAAAB
+  the first trap was 51, fsave $3FFDE003
+  first: $AAAAAAAA $AAAAAAAB
+exact fmul underflow with UNFL enabled, frame restored unchanged, FPCR $0200...
+exact fmul underflow with UNFL enabled, frame restored unchanged, FPCR $0200: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F84 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $80000000 $00000000
+  the first trap was 51, fsave $3FFDE003
+  first: $80000000 $00000000
+exact fmul underflow with UNFL enabled, frame restored with NMCEXC cleared, FPCR $0200...
+exact fmul underflow with UNFL enabled, frame restored with NMCEXC cleared, FPCR $0200: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F84 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $80000000 $00000000
+  the first trap was 51, fsave $3FFDE003
+  first: $80000000 $00000000
+exact fmul underflow with UNFL enabled, frame restored with OVFL in the shadow FPSR, S set, NMCEXC cleared, FPCR $0200...
+exact fmul underflow with UNFL enabled, frame restored with OVFL in the shadow FPSR, S set, NMCEXC cleared, FPCR $0200: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F84 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $80000000 $00000000
+  the first trap was 51, fsave $3FFDE003
+  first: $80000000 $00000000
+exact fmul underflow with UNFL enabled, frame restored with OVFL in the shadow FPSR, S clear, NMCEXC cleared, FPCR $0200...
+exact fmul underflow with UNFL enabled, frame restored with OVFL in the shadow FPSR, S clear, NMCEXC cleared, FPCR $0200: trap 51, 2 time(s)
+  exception frame: SR $0000 PC $08093F84 format/vector $00CC, then $000000A2 $0000
+  fsave $3FFDE003
+  frame: $80000000 $00000000
+  the first trap was 51, fsave $3FFDE003
+  first: $80000000 $00000000
